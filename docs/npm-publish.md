@@ -4,13 +4,13 @@ The Codex plugin does **not** bundle MCP source. Marketplace and `npx`
 installs start:
 
 ```text
-npx -y @yaaif/platform-mcp@1.7.0 --client codex
-npx -y @yaaif/platform-mcp@1.7.0 --install --client codex
+npx -y @yaaif/platform-mcp@1.3.7 --client codex
+npx -y @yaaif/platform-mcp@1.3.7 --install --client codex
 ```
 
 That package is built from
 [`yaaif/platform-mcp`](https://github.com/yaaif/platform-mcp).
-`@yaaif/platform-mcp@1.7.0` is on the public npm registry
+`@yaaif/platform-mcp@1.3.7` is on the public npm registry
 (`npm view @yaaif/platform-mcp version`). Marketplace installs start the
 bridge from that pin.
 
@@ -37,10 +37,9 @@ bridge from that pin.
    npm view @yaaif/platform-mcp version
    ```
 
-   Expected: `1.7.0` (or the version pinned in this repo’s
-   [`plugins/yaaif-platform/.mcp.json`](../plugins/yaaif-platform/.mcp.json)).
+   Confirm that the returned version matches the release you just published.
 
-3. Keep this plugin’s `.mcp.json` pin in lockstep with the published version.
+3. Update the Codex launcher in the shared contract and `plugins/yaaif-platform/.mcp.json` together. Run `scripts/integrations/sync-plugin-content.py` and `scripts/integrations/check-integrations.sh` in the monorepo.
 
 4. Smoke-test the local marketplace, then run `yaaif-doctor`.
 

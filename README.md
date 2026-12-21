@@ -20,20 +20,15 @@ entry is deliberately `AVAILABLE` with `ON_INSTALL` authentication.
 
 ```bash
 cd ~
-npx -y @yaaif/platform-mcp@1.7.0 --install --client codex
+npx -y @yaaif/platform-mcp@1.3.7 --install --client codex
 ```
 
-The installer downloads the matching `v1.7.0` source into
-`~/.yaaif/codex/plugin`. Add that directory as a local marketplace named
-**`yaaif`** and install **YAAIF** (`yaaif-platform`). Start a new task. Use
-`--plugin-src` for a checkout, `--plugin-ref` for another ref,
-`--plugin-sha256` for archive verification, or `--plugin-source-base-url` for
-an enterprise mirror.
+The published installer configures the Codex profile. Clone this plugin repository, add the checkout as a local marketplace named **`yaaif`**, install **YAAIF** (`yaaif-platform`), and start a new task.
 
 The plugin starts:
 
 ```text
-npx -y @yaaif/platform-mcp@1.7.0 --client codex
+npx -y @yaaif/platform-mcp@1.3.7 --client codex
 ```
 
 The process inherits `YAAIF_*` from Codex. Node.js 20 or later is required.
