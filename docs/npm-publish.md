@@ -4,13 +4,13 @@ The Codex plugin does **not** bundle MCP source. Marketplace and `npx`
 installs start:
 
 ```text
-npx -y @yaaif/platform-mcp@1.3.7 --client codex
-npx -y @yaaif/platform-mcp@1.3.7 --install --client codex
+npx -y @yaaif/platform-mcp@1.7.1 --client codex
+npx -y @yaaif/platform-mcp@1.7.1 --install --client codex
 ```
 
 That package is built from
 [`yaaif/platform-mcp`](https://github.com/yaaif/platform-mcp).
-`@yaaif/platform-mcp@1.3.7` is on the public npm registry
+`@yaaif/platform-mcp@1.7.1` is on the public npm registry
 (`npm view @yaaif/platform-mcp version`). Marketplace installs start the
 bridge from that pin.
 

@@ -5,10 +5,10 @@ skills for authenticated YAAIF planning, skill creation, MCP deployment,
 scenario lifecycle, ambient workflows, diagnostics, platform tools, and
 read-only operations support.
 
-**Version:** 1.7.0
+**Version:** 1.7.1
 **Logo:** [`plugins/yaaif-platform/assets/logo.svg`](plugins/yaaif-platform/assets/logo.svg)
 
-This plugin is on the same **1.7.0** contract as Cursor and Claude Code (nine
+This plugin is on the same **1.7.1** contract as Cursor and Claude Code (nine
 core skills, ten short names, Agent Spec preview/apply). Codex has no
 `userConfig` and no `commands/` directory — short names are alias skills.
 
@@ -20,7 +20,7 @@ entry is deliberately `AVAILABLE` with `ON_INSTALL` authentication.
 
 ```bash
 cd ~
-npx -y @yaaif/platform-mcp@1.3.7 --install --client codex
+npx -y @yaaif/platform-mcp@1.7.1 --install --client codex
 ```
 
 The published installer configures the Codex profile. Clone this plugin repository, add the checkout as a local marketplace named **`yaaif`**, install **YAAIF** (`yaaif-platform`), and start a new task.
@@ -28,7 +28,7 @@ The published installer configures the Codex profile. Clone this plugin reposito
 The plugin starts:
 
 ```text
-npx -y @yaaif/platform-mcp@1.3.7 --client codex
+npx -y @yaaif/platform-mcp@1.7.1 --client codex
 ```
 
 The process inherits `YAAIF_*` from Codex. Node.js 20 or later is required.
