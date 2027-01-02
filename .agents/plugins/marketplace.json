@@ -1,6 +1,6 @@
 {
   "name": "yaaif",
-  "description": "YAA\\F Codex plugins for authenticated planning, scenarios, skills, MCP deployments, and ambient workflows.",
+  "description": "YAA\\F Codex plugins for authenticated planning, scenarios, skills, MCP deployments, and ambient workflows. Published by BeezLabs US Inc.",
   "interface": {
     "displayName": "YAAIF"
   },

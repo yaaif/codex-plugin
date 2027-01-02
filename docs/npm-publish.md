@@ -1,6 +1,6 @@
 # Publishing `@yaaif/platform-mcp` (Claude / Codex prerequisite)
 
-The Codex plugin does **not** bundle MCP source. Marketplace and `npx`
+The GitHub/local Codex plugin does **not** bundle MCP source. Source-managed
 installs start:
 
 ```text
@@ -10,9 +10,9 @@ npx -y @yaaif/platform-mcp@1.7.1 --install --client codex
 
 That package is built from
 [`yaaif/platform-mcp`](https://github.com/yaaif/platform-mcp).
-`@yaaif/platform-mcp@1.7.1` is on the public npm registry
-(`npm view @yaaif/platform-mcp version`). Marketplace installs start the
-bridge from that pin.
+Check the exact pin with `npm view @yaaif/platform-mcp@1.7.1 version` before release.
+Public OpenAI desktop-only submissions use the bundled runtime produced by
+`scripts/package-desktop.py` and require partner allowlisting.
 
 ## Publish checklist (npm org access required)
 

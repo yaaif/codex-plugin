@@ -57,7 +57,6 @@ def check_inventory(repo_root: Path) -> list[str]:
     plugin_path = root / ".codex-plugin" / "plugin.json"
     mcp_path = root / ".mcp.json"
     marketplace_path = repo_root / ".agents" / "plugins" / "marketplace.json"
-    logo = root / "assets" / "logo.svg"
 
     if not plugin_path.is_file():
         return [f"missing {plugin_path}"]
@@ -66,9 +65,13 @@ def check_inventory(repo_root: Path) -> list[str]:
         errors.append(f"plugin.json version {plugin.get('version')!r} != {PLUGIN_VERSION}")
     if plugin.get("name") != "yaaif-platform":
         errors.append(f"plugin.json name {plugin.get('name')!r} != 'yaaif-platform'")
-    logo_ref = (plugin.get("interface") or {}).get("logo", "")
-    if "logo.png" in logo_ref:
-        errors.append(f"interface.logo still points at missing png: {logo_ref}")
+    interface = plugin.get("interface") or {}
+    for key in ("logo", "composerIcon"):
+        ref = interface.get(key, "")
+        if not ref.startswith("./assets/") or not (root / ref).is_file():
+            errors.append(f"interface.{key} does not reference a bundled asset: {ref}")
+    if len(interface.get("shortDescription", "")) > 30:
+        errors.append("interface.shortDescription exceeds the marketplace limit of 30 characters")
 
     if not mcp_path.is_file():
         errors.append(f"missing {mcp_path}")
@@ -85,9 +88,6 @@ def check_inventory(repo_root: Path) -> list[str]:
         plugins = market.get("plugins") or []
         if not plugins or plugins[0].get("version") != PLUGIN_VERSION:
             errors.append(f"marketplace.json plugin version != {PLUGIN_VERSION}")
-
-    if not logo.is_file():
-        errors.append("missing assets/logo.svg")
 
     skills_dir = root / "skills"
     allowed = set(EXPECTED_SKILLS) | set(ALIAS_SKILLS)

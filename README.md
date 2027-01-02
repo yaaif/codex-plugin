@@ -1,12 +1,14 @@
 # YAAIF for Codex
 
+**Publisher:** BeezLabs US Inc · **Author:** Karthikeyan Venkatesan (kn@beezlabs.com)
+
 The YAAIF Codex plugin provides a local stdio MCP bridge and Codex-native
 skills for authenticated YAAIF planning, skill creation, MCP deployment,
 scenario lifecycle, ambient workflows, diagnostics, platform tools, and
 read-only operations support.
 
 **Version:** 1.7.1
-**Logo:** [`plugins/yaaif-platform/assets/logo.svg`](plugins/yaaif-platform/assets/logo.svg)
+**Logo:** [`plugins/yaaif-platform/assets/logo.png`](plugins/yaaif-platform/assets/logo.png)
 
 This plugin is on the same **1.7.1** contract as Cursor and Claude Code (nine
 core skills, ten short names, Agent Spec preview/apply). Codex has no
